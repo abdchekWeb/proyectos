@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EntreLíneas | Acceso Administrativo</title>
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-mode">
+  <div class="login-container">
+    <div class="login-card">
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <img src="assets/img/logo3.png" alt="EntreLíneas Logo" style="max-width: 150px; background: var(--primary-color); padding: 10px; border-radius: 8px;">
+      </div>
+      
+      <h2 style="margin-bottom: 1.5rem; color: var(--primary-color); font-family: var(--font-title);">Acceso Autorizado</h2>
+      
+      <form id="login-form">
+        <div class="form-group" style="text-align: left;">
+          <label for="admin-user">Usuario</label>
+          <input type="text" id="admin-user" required placeholder="admin">
+        </div>
+        <div class="form-group" style="text-align: left;">
+          <label for="admin-pass">Contraseña</label>
+          <input type="password" id="admin-pass" required placeholder="****">
+        </div>
+        
+        <p id="error-msg" style="color: #dc3545; font-size: 0.85rem; margin-bottom: 1rem; display: none;">Credenciales incorrectas.</p>
+        
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Ingresar al Panel</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EntreLíneas | Dashboard</title>
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/admin.css">
+  
+  <!-- Motor de Facturación PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body class="admin-mode">
+  
+  <div class="admin-layout">
+    
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <h2 style="font-family: var(--font-title); font-size: 1.5rem; letter-spacing: 2px;">EntreLíneas</h2>
+        <p style="font-size: 0.8rem; color: rgba(255,255,255,0.6);">Admin Panel</p>
+      </div>
+      
+      <nav style="flex-grow: 1;">
+        <a class="sidebar-link active" onclick="showPanel('panel-resumen', this)">📊 Resumen</a>
+        <a class="sidebar-link" onclick="showPanel('panel-ventas', this)">💳 Ventas</a>
+        <a class="sidebar-link" onclick="showPanel('panel-stock', this)">📦 Gestión de Stock</a>
+        <a class="sidebar-link" onclick="showPanel('panel-suscriptores', this)">👥 Suscriptores</a>
+        <a class="sidebar-link" onclick="showPanel('panel-agregar', this)">➕ Añadir Producto</a>
+      </nav>
+      
+      <div>
+        <a class="sidebar-link" href="https://mail.google.com" target="_blank" style="color: #64B5F6; margin-bottom: 5px;">✉️ Ver Mis Correos</a>
+        <a class="sidebar-link" href="index.html" style="color: #4CAF50; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px; margin-bottom: 15px;">🛍️ Ir a la Tienda</a>
+        <a class="sidebar-link" href="#" onclick="logout()" style="color: #ff6b6b;">🚪 Cerrar Sesión</a>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-main">
+      
+      <!-- Panel: Resumen -->
+      <section id="panel-resumen" class="admin-panel active">
+        <h1 style="margin-bottom: 1.5rem; font-family: var(--font-title); color: var(--primary-color);">Dashboard</h1>
+        
+        <div class="dashboard-cards">
+          <div class="stat-card">
+            <h3>Total Ingresos</h3>
+            <div class="value" id="stat-ingresos">0€</div>
+          </div>
+          <div class="stat-card">
+            <h3>Ventas Realizadas</h3>
+            <div class="value" id="stat-ventas">0</div>
+          </div>
+          <div class="stat-card">
+            <h3>Productos en Stock</h3>
+            <div class="value" id="stat-stock">0</div>
+          </div>
+        </div>
+        
+        <div style="background: #fff; padding: 2rem; border-radius: 8px; box-shadow: var(--shadow-sm);">
+          <h2>Bienvenido al panel de control</h2>
+          <p style="margin-top: 1rem; color: var(--text-light);">Usa el menú lateral para gestionar la tienda. Cualquier cambio en los productos (Añadir, Eliminar, Editar) se reflejará en tiempo real en la tienda pública sin necesidad de tocar la base de código.</p>
+        </div>
+      </section>
+
+      <!-- Panel: Ventas -->
+      <section id="panel-ventas" class="admin-panel">
+        <h1 style="margin-bottom: 1.5rem; font-family: var(--font-title); color: var(--primary-color);">Historial de Ventas</h1>
+        
+        <div class="admin-table-container">
+          <table class="admin-table" id="sales-table">
+            <thead>
+              <tr>
+                <th>ID Venta</th>
+                <th>Fecha/Hora</th>
+                <th>Artículos</th>
+                <th>Total Facturado</th>
+                <th style="text-align: center;">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Rellenado con admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Panel: Gestión de Stock -->
+      <section id="panel-stock" class="admin-panel">
+        <h1 style="margin-bottom: 1.5rem; font-family: var(--font-title); color: var(--primary-color);">Gestión de Catálogo</h1>
+        
+        <div class="admin-table-container">
+          <table class="admin-table" id="stock-table">
+            <thead>
+              <tr>
+                <th>IMG</th>
+                <th>ID</th>
+                <th>Título</th>
+                <th>Autor / Marca</th>
+                <th>Cat y Tipo</th>
+                <th>Stock</th>
+                <th>Precio</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Rellenado con admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Panel: Añadir Producto -->
+      <section id="panel-agregar" class="admin-panel">
+        <h1 style="margin-bottom: 1.5rem; font-family: var(--font-title); color: var(--primary-color); text-align: center;">Dar de Alta un Producto</h1>
+        
+        <div style="background: #fff; padding: 2rem; border-radius: 8px; box-shadow: var(--shadow-sm); max-width: 600px; margin: 0 auto;">
+          <form id="add-product-form">
+            <div class="form-group">
+              <label>Título / Nombre</label>
+              <input type="text" id="add-title" required placeholder="Ej: Cien Años de Soledad">
+            </div>
+            
+            <div class="form-group">
+              <label>Autor / Marca</label>
+              <input type="text" id="add-author" required placeholder="Ej: Gabriel García Márquez">
+            </div>
+            
+            <div style="display: flex; gap: 1rem;">
+              <div class="form-group" style="flex: 1;">
+                <label>Macrocategoría</label>
+                <select id="add-category" required style="width: 100%; padding: 0.8rem; border: 1px solid var(--border-color); border-radius: var(--radius);">
+                  <option value="libros">Libros</option>
+                  <option value="papeleria">Papelería</option>
+                </select>
+              </div>
+              <div class="form-group" style="flex: 1;">
+                <label>Tipo Específico</label>
+                <select id="add-type" required style="width: 100%; padding: 0.8rem; border: 1px solid var(--border-color); border-radius: var(--radius);">
+                  <option value="Novela">Libros - Novela</option>
+                  <option value="Ciencia">Libros - Ciencia</option>
+                  <option value="Historia">Libros - Historia</option>
+                  <option value="Tecnología">Libros - Tecnología</option>
+                  <option value="Cuadernos">Papel - Cuadernos</option>
+                  <option value="Escritura">Papel - Escritura</option>
+                  <option value="Bolsas">Papel - Bolsas/Mochilas</option>
+                </select>
+              </div>
+            </div>
+            
+            <div style="display: flex; gap: 1rem;">
+              <div class="form-group" style="flex: 1;">
+                <label>Precio Actual de Venta (€)</label>
+                <input type="number" id="add-price" step="0.01" required placeholder="Ej: 19.99">
+              </div>
+              <div class="form-group" style="flex: 1;">
+                <label>Unidades en Stock</label>
+                <input type="number" id="add-stock" required min="0" value="10" placeholder="Ej: 50">
+              </div>
+              <div class="form-group" style="flex: 1;">
+                <label>Precio Original TACHADO (€)</label>
+                <input type="number" id="add-original-price" step="0.01" placeholder="Ej: 25.00">
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label>Imagen del Producto</label>
+              <input type="file" id="add-image" required accept="image/*" style="width: 100%; border: 1px solid var(--border-color); padding: 5px; border-radius: var(--radius); background: #fafafa;">
+              <small style="color: var(--text-light);">Archivos validos: PNG, JPG, JPEG. (Asegúrate de copiar el archivo en tu carpeta assets/img temporalmente).</small>
+            </div>
+            
+            <div class="form-group" style="display: flex; gap: 1rem; margin-top: 10px;">
+              <label style="font-weight: 500;"><input type="checkbox" id="add-isNew"> Es Novedad</label>
+              <label style="font-weight: 500;"><input type="checkbox" id="add-isOferta"> Está en Oferta</label>
+              <label style="font-weight: 500;"><input type="checkbox" id="add-isDestacado"> ⭐ Destacado</label>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="margin-top: 1rem; width: 100%;">Registrar Producto</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Panel: Suscriptores -->
+      <section id="panel-suscriptores" class="admin-panel">
+        <h1 style="margin-bottom: 1.5rem; font-family: var(--font-title); color: var(--primary-color);">Club EntreLíneas</h1>
+        <p style="margin-bottom: 1.5rem; color: var(--text-light);">Base de datos de marketing e newsletter.</p>
+        
+        <div class="admin-table-container">
+          <table class="admin-table" id="subs-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Fecha Ingreso</th>
+                <th>Nombre</th>
+                <th>Correo Electrónico</th>
+                <th>Intereses</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Rellenado con admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- EDIT MODAL OVERLAY -->
+  <div id="edit-modal-overlay">
+    <div id="edit-modal">
+      <h3 style="margin-bottom: 1rem; color: var(--primary-color);">Editar Producto</h3>
+      <form id="edit-product-form">
+        <input type="hidden" id="edit-id">
+        
+        <div class="form-group">
+          <label>Título / Nombre</label>
+          <input type="text" id="edit-title" required>
+        </div>
+        
+        <div style="display: flex; gap: 1rem;">
+          <div class="form-group" style="flex: 1;">
+            <label>Precio Actual (€)</label>
+            <input type="number" id="edit-price" step="0.01" required>
+          </div>
+          <div class="form-group" style="flex: 1;">
+            <label>Unidades (Stock)</label>
+            <input type="number" id="edit-stock" required min="0">
+          </div>
+          <div class="form-group" style="flex: 1;">
+            <label>P. Original (€)</label>
+            <input type="number" id="edit-original-price" step="0.01">
+          </div>
+        </div>
+
+        <div class="form-group" style="display: flex; gap: 1rem; margin-top: 10px;">
+          <label style="font-weight: 500;"><input type="checkbox" id="edit-isNew"> Es Novedad</label>
+          <label style="font-weight: 500;"><input type="checkbox" id="edit-isOferta"> Está en Oferta</label>
+          <label style="font-weight: 500;"><input type="checkbox" id="edit-isDestacado"> ⭐ Destacado</label>
+        </div>
+
+        <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+          <button type="button" class="btn btn-outline" style="flex: 1; border-color: #ccc; color: #333;" onclick="closeEditModal()">Cancelar</button>
+          <button type="submit" class="btn btn-primary" style="flex: 1;">Guardar Cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Needs script.js logic globally. admin.js comes after. -->
+  <script src="js/script.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
